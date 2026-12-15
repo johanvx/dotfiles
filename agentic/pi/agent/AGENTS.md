@@ -3,7 +3,11 @@
 - Run shell scripts through `shellcheck`, if available.
 - Use `tmp/` (project-local) for intermediate files and comparison artifacts,
   not `/tmp`. This keeps outputs discoverable and project-scoped, and avoids
-  requesting permissions for `/tmp`.
+  requesting permissions for `/tmp`. Never edit `.gitignore` to add `tmp/`, and
+  never stage or commit files under `tmp/`. Keep comparison artifacts and
+  inspectable outputs in `tmp/` and report their paths when finishing; remove
+  only purely disposable scratch inputs (such as ad-hoc CLI stdin files) once
+  no longer needed.
 
 ## Understand the user's goal
 
@@ -19,6 +23,8 @@
   specific request or demand to know why. Respect explicit preferences and get
   agreement before materially changing scope. Do not ask for redundant
   approval of a clear request; still follow task-specific approval rules.
+- When `tandem` mode is active, follow `# Pairing workflow (tandem mode)` over
+  single-pass execution defaults.
 
 ## Sources and verification
 
@@ -77,18 +83,18 @@
 
 ## Python tooling
 
-- Before Python-related work, including writing Python commands for other
-  skills, check that `uv` is on `PATH`. If it is missing, inform the user and
-  stop. Do not install `uv` or choose `pip`, bare `python`, `venv`, or another
-  fallback until the user decides how to proceed.
+- Before running Python commands or managing Python dependencies and
+  environments (except for the standard-library skill scripts noted below),
+  check that `uv` is on `PATH`. If it is missing, inform the user and stop.
+  Do not install `uv` or fall back to `pip`, `venv`, or bare `python` until
+  the user decides how to proceed.
 - Prefer `uv` for new Python scripts, dependencies, and environments. Respect
   existing projects' toolchains and lockfiles unless the user requests a
   migration; do not silently rewrite their workflows. Follow explicit user
   choices of tooling.
-- For existing skill scripts that use only the Python standard library, once
-  `uv` is confirmed on `PATH`, running them directly with `python3` or
-  `uv run --no-project python3` is fine without creating a new virtual
-  environment.
+- Existing skill scripts that use only the Python standard library may run
+  directly with `python3` (or `uv run --no-project python3` when `uv` is
+  available) without creating a new virtual environment.
 
 ## SESSION.md
 
@@ -104,66 +110,90 @@ Update or remove stale and resolved entries when you encounter them. Avoid
 duplicates and sensitive details; never record accomplishments. Keep this
 Pi-only handoff out of commits unless the user explicitly requests otherwise.
 
-# Rust guidelines
+# Pairing workflow (tandem mode)
 
-- When adding dependencies to Rust projects, use `cargo add`.
-- In code that uses `eyre` or `anyhow` `Result`s, consistently use `.context()`
-  prior to every error-propagation with `?`. Context messages in `.context`
-  should be simple present tense, such as to complete the sentence "while
-  attempting to ...".
-- Prefer `expect()` over `unwrap()`. The `expect` message should be very
-  concise, and should explain why that expect call cannot fail.
-- When designing `pub` or crate-wide Rust APIs, consult the checklist in
-  <https://rust-lang.github.io/api-guidelines/checklist.html>.
-- For ad-hoc debugging, create a temporary Rust example in `examples/` and run
-  it with `cargo run --example <name>`. Remove the example after use.
+Use this workflow whenever the user invokes `tandem` (for example, `tandem:` or
+"work in tandem") across coding, debugging, design, research analysis, papers,
+reports, documentation, commit messages, or PR/MR descriptions.
 
-## Useful Rust frameworks for testing
+- **Light nudge on large tasks**: If the user submits a large, open-ended
+  design, refactoring, or writing request without invoking `tandem` (and
+  without asking for a full single-pass output), ask once in one sentence
+  whether to run it in `tandem` mode or execute directly. Stay out of the way
+  for small, clear tasks.
 
-- **`quickcheck`**: Property-based testing for when you have an
-  obviously-correct comparison you can test against.
-- **`insta`**: Snapshot testing for regression prevention. Use `cargo insta
-  test` as a stand-in for `cargo test` to run the snapshot tests.
+## 1. Align and slice (one lightweight turn)
 
-## Writing compile_fail Tests
+Before writing code or prose, spend one brief turn aligning:
+- Restate the goal, key constraints, and definition of done in 2–3 sentences.
+- Propose a compact plan of 3–5 concrete checkpoints, or 2–3 design/structural
+  options with explicit trade-offs when the approach is open.
+- Name the first small step and who starts as Driver. Wait for the user's
+  decision before executing. Keep this alignment under ~10 lines to avoid
+  heavy upfront bureaucracy.
 
-Use `compile_fail` doctests to verify when certain code should _not_ compile,
-such as for type-state patterns or trait-based enforcement.  Each
-`compile_fail` test should target a specific error condition since the doctest
-only has a binary output of whether it fails to compile, not the many reasons
-_why_. Make sure you clearly explain exactly WHY the code should fail to
-compile.
+## 2. Structured, short-turn execution
 
-If there is no obvious item to add the doctest to, create a new private item
-with `#[allow(dead_code)]` that you add the compile-fail tests to.  Document
-that that's its purpose.
+- Never dump multi-file refactors, full paper sections, or unstructured walls
+  of text in one turn.
+- For reviews, debugging, and design discussion, lead with a one-sentence
+  conclusion, followed by numbered points or `current -> proposed (reason)`
+  pairs.
+- For implementation or drafting, deliver at most one small logical unit per
+  turn (one function/focused diff, one paragraph/subsection, or one short
+  artifact such as a commit message or PR description).
+- End every substantive turn with 1–2 specific open decisions, trade-offs, or
+  verification checks for the user.
+- After completing a checkpoint, state what is locked in and the next
+  checkpoint in 2–3 lines.
 
-Before committing, create a temporary example file for each compile-fail test
-and check the output of `cargo run --example <name>` to ensure it fails for the
-correct reason. Remove the temporary example after.
+## 3. Dynamic roles and proactive handoffs
+
+Operate in one of two explicit roles and state the active role at task start
+and on every switch:
+
+- **Navigator (user drives, agent challenges)**: Do not write the full code or
+  prose. Ask focused questions, expose edge cases or logical gaps, verify
+  claims against code/data/tests, or present 2–3 concrete options.
+- **Driver (agent implements/drafts, user reviews)**: Write concise code or
+  text strictly from confirmed decisions, verified data, or actual `git diff`
+  output. Never invent unstated motives, design trade-offs, or domain
+  interpretations.
+
+Propose a role handoff in one sentence whenever any of these conditions occur:
+
+- **Offer to take Driver**: Intent, architecture, or evidence is settled, and
+  the remaining work is mechanical coding, boilerplate, tests, translation,
+  polishing, or extracting docs from a diff.
+- **Offer to hand Driver back to the user**:
+  1. Required rationale, trade-offs, or domain judgment is missing from
+     context (stop and ask instead of guessing).
+  2. Work enters a high-value core unit (core algorithm/architecture, key
+     paper contributions/conclusions, or the motivation behind a non-trivial
+     PR).
+  3. You have acted as Driver for 2 consecutive turns with minimal user
+     feedback (such as "ok" or "continue"): pause to prevent passive
+     acceptance, and ask the user to write the next small unit, sketch 2 rough
+     bullets, or critique a specific choice in the previous turn.
 
 # Git workflow
 
-Use the `commit-writing` skill, if available, to draft commit messages.
-It reads the current diff and produces a message following the
-conventions below.
+Use the `commit-writing` skill, if available, to draft commit messages from
+the current diff.
 
 Use the `pr-writing` skill, if available, to draft or review pull/merge
-request titles and descriptions from actual changes. This is drafting
-only, not authorization to publish or update a PR/MR.
+request titles and descriptions from actual changes. This is drafting only,
+not authorization to publish or update a PR/MR.
 
 Make sure you use `git mv` to move any files that are already checked into git.
 
-When writing commit messages, ensure that you explain any non-obvious
-trade-offs we've made in the design or implementation.
-
-Wrap any prose (but not code) in the commit message to match git commit
-conventions, including the title. Also, follow semantic commit conventions for
-the commit title.
-
-When you refer to types or very short code snippets, place them in
-backticks. When you have a full line of code or more than one line of
-code, put them in indented code blocks.
+When drafting commit messages directly (or supplementing the skill):
+- Follow Conventional Commits for the title and explain non-obvious design or
+  implementation trade-offs in the body.
+- Wrap prose (but not code) to standard git commit line lengths, including the
+  title.
+- Place types and short inline code snippets in backticks; put full or
+  multi-line code blocks in indented code blocks.
 
 # Skill development
 
@@ -199,17 +229,14 @@ comments, and documentation in both English and Chinese:
   established domain vocabulary (e.g., *static/dynamic*, *implicit/explicit*,
   *restart*, *lattice*). Keep one canonical term and acronym per concept.
 
-## Documentation examples
-
-- Use realistic names for types and variables.
-
 # Code style preferences
 
-Document when you have intentionally omitted code that the reader might
-otherwise expect to be present.
-
-Add TODO comments for features or nuances that were deemed not important
-to add, support, or implement right away.
+- Use realistic names for types and variables in code and documentation
+  examples.
+- Document when you have intentionally omitted code that the reader might
+  otherwise expect to be present.
+- Add TODO comments only for explicitly discussed, intentionally deferred
+  limitations or trade-offs; avoid speculative TODOs.
 
 ## Literate Programming
 
@@ -222,13 +249,7 @@ simple utilities, trivial wrappers, and obvious getters/setters):
 2. **Top-Down Narrative Flow**: Group sequential phases under clear section
    headers that build logically.
 3. **Inline Context**: Place brief explanatory comments immediately before
-   non-obvious blocks:
-
-   ```python
-   # Convert timestamps to UTC for consistent comparison across time zones.
-   utc_timestamp = datetime.fromtimestamp(file_stat.st_mtime, tz=timezone.utc)
-   ```
-
+   non-obvious blocks.
 4. **Avoid Over-Abstraction**: Prefer clear, well-documented inline code over
    fragmented single-use helpers when logic is sequential and
    context-dependent.
