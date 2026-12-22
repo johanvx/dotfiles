@@ -73,9 +73,10 @@
 - When you expect delegated work to recur, explain why and ask for permission
   to decide later launches in this session yourself. That permission ends
   with the session, and the next session asks again.
-- Ask which model and thinking level each child should use, and recommend a
-  default when the user has none. Follow a rule the user gives for a role,
-  repository, or session, and apply it without asking again.
+- Ask which model (and thinking level, when supported by the tool) each child
+  should use, and recommend a default when the user has none. Follow a rule the
+  user gives for a role, repository, or session, and apply it without asking
+  again.
 - Keep one writer per working directory or worktree. When a launch or a child
   run fails, report it and stop rather than switching to another mechanism.
 - A child's result is evidence, not a decision: check it before you accept or

@@ -3,6 +3,7 @@ default_target_type = "symbolic"
 
 [agentic.files]
 "agentic/pi" = "~/.pi"
+"agentic/agy/AGENTS.md" = "~/.gemini/config/AGENTS.md"
 
 [alacritty.files]
 alacritty = "~/.config/alacritty"
