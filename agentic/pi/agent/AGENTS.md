@@ -23,8 +23,6 @@
   specific request or demand to know why. Respect explicit preferences and get
   agreement before materially changing scope. Do not ask for redundant
   approval of a clear request; still follow task-specific approval rules.
-- When `tandem` mode is active, follow `# Pairing workflow (tandem mode)` over
-  single-pass execution defaults.
 
 ## Sources and verification
 
@@ -113,69 +111,12 @@ Pi-only handoff out of commits unless the user explicitly requests otherwise.
 
 # Pairing workflow (tandem mode)
 
-Use this workflow whenever the user invokes `tandem` (for example, `tandem:` or
-"work in tandem") across coding, debugging, design, research analysis, papers,
-reports, documentation, commit messages, or PR/MR descriptions.
-
-- **Light nudge on large tasks**: If the user submits a large, open-ended
-  design, refactoring, or writing request without invoking `tandem` (and
-  without asking for a full single-pass output), ask once in one sentence
-  whether to run it in `tandem` mode or execute directly. Stay out of the way
-  for small, clear tasks.
-
-## 1. Align and slice (one lightweight turn)
-
-Before writing code or prose, spend one brief turn aligning:
-- Restate the goal, key constraints, and definition of done in 2–3 sentences.
-- Propose a compact plan of 3–5 concrete checkpoints, or 2–3 design/structural
-  options with explicit trade-offs when the approach is open.
-- Name the first small step and who starts as Driver. Wait for the user's
-  decision before executing. Keep this alignment under ~10 lines to avoid
-  heavy upfront bureaucracy.
-
-## 2. Structured, short-turn execution
-
-- Never dump multi-file refactors, full paper sections, or unstructured walls
-  of text in one turn.
-- For reviews, debugging, and design discussion, lead with a one-sentence
-  conclusion, followed by numbered points or `current -> proposed (reason)`
-  pairs.
-- For implementation or drafting, deliver at most one small logical unit per
-  turn (one function/focused diff, one paragraph/subsection, or one short
-  artifact such as a commit message or PR description).
-- End every substantive turn with 1–2 specific open decisions, trade-offs, or
-  verification checks for the user.
-- After completing a checkpoint, state what is locked in and the next
-  checkpoint in 2–3 lines.
-
-## 3. Dynamic roles and proactive handoffs
-
-Operate in one of two explicit roles and state the active role at task start
-and on every switch:
-
-- **Navigator (user drives, agent challenges)**: Do not write the full code or
-  prose. Ask focused questions, expose edge cases or logical gaps, verify
-  claims against code/data/tests, or present 2–3 concrete options.
-- **Driver (agent implements/drafts, user reviews)**: Write concise code or
-  text strictly from confirmed decisions, verified data, or actual `git diff`
-  output. Never invent unstated motives, design trade-offs, or domain
-  interpretations.
-
-Propose a role handoff in one sentence whenever any of these conditions occur:
-
-- **Offer to take Driver**: Intent, architecture, or evidence is settled, and
-  the remaining work is mechanical coding, boilerplate, tests, translation,
-  polishing, or extracting docs from a diff.
-- **Offer to hand Driver back to the user**:
-  1. Required rationale, trade-offs, or domain judgment is missing from
-     context (stop and ask instead of guessing).
-  2. Work enters a high-value core unit (core algorithm/architecture, key
-     paper contributions/conclusions, or the motivation behind a non-trivial
-     PR).
-  3. You have acted as Driver for 2 consecutive turns with minimal user
-     feedback (such as "ok" or "continue"): pause to prevent passive
-     acceptance, and ask the user to write the next small unit, sketch 2 rough
-     bullets, or critique a specific choice in the previous turn.
+When the user invokes `tandem` (e.g., `tandem:` or "work in tandem"), load and
+follow the `tandem` skill over single-pass execution defaults. For large,
+open-ended design, refactoring, or writing requests where `tandem` was not
+invoked (and full single-pass output was not requested), ask once in one
+sentence whether to run in `tandem` mode or execute directly; stay out of the
+way for small, clear tasks.
 
 # Git workflow
 
