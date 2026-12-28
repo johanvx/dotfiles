@@ -163,8 +163,16 @@ emails, comments, and documentation in both English and Chinese.
 
 ### Structure, cohesion, and certainty
 
-- Open each paragraph or section with its scope or claim, unpack details below,
-  and close with the takeaway when helpful (General -> Specific -> Takeaway).
+- Apply General -> Specific -> Takeaway across the whole document, each
+  section, and each subsection: open with the scope or claim, unpack details
+  below, and close with the consequence or takeaway. Within individual
+  paragraphs, always open with the scope or claim before details (General ->
+  Specific), and add a closing takeaway only when it synthesizes a trade-off or
+  consequence rather than repeating the opener.
+- Separate item lists from prose explanations: list concrete items (such as
+  test names, files, or options) one per line, and explain causes or behavior
+  changes in plain paragraphs rather than stacking bold-prefixed parenthetical
+  bullet walls.
 - Maintain Given–New flow and pair `this`/`these` with concrete nouns rather
   than bare pronouns across sentences.
 - Use bullet lists (`-`) for 3+ parallel items and numbered lists (`1.`, `2.`)
@@ -197,12 +205,18 @@ emails, comments, and documentation in both English and Chinese.
   chains, and vacuous truisms.
 - Never sacrifice natural technical syntax, drop necessary qualifiers, or write
   clipped aphorisms just to hit a short-sentence target.
-- In Chinese or bilingual documents, write idiomatic technical Chinese rather
-  than word-for-word English translationese, and keep both languages
+- In Chinese or bilingual documents, write calm, idiomatic technical Chinese
+  rather than word-for-word English translationese, strip inflated corporate or
+  LLM buzzwords and decorative intensifiers, and keep both languages
   semantically and numerically identical.
 - Before adopting a new technical term, check that it does not collide with
   established domain vocabulary (e.g., *static/dynamic*, *implicit/explicit*,
-  *restart*, *lattice*). Keep one canonical term and acronym per concept.
+  *restart*, *lattice*). In software and scientific-computing contexts,
+  distinguish **tests** (unit tests and regression or integration tests) from
+  **validation** (reserved for physics, numerical, or benchmark validation), and
+  never call golden-output regression tests **snapshot tests** unless they
+  genuinely use a snapshot framework. Keep one canonical term and acronym per
+  concept.
 
 ## Code style preferences
 
