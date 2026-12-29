@@ -206,9 +206,13 @@ emails, comments, and documentation in both English and Chinese.
 - Never sacrifice natural technical syntax, drop necessary qualifiers, or write
   clipped aphorisms just to hit a short-sentence target.
 - In Chinese or bilingual documents, write calm, idiomatic technical Chinese
-  rather than word-for-word English translationese, strip inflated corporate or
-  LLM buzzwords and decorative intensifiers, and keep both languages
-  semantically and numerically identical.
+  rather than word-for-word English translationese, strip decorative
+  intensifiers and corporate/LLM buzzwords (such as `收口` -> `完成`/`修复`/`停止`,
+  `兜底` -> `回退`/`保护`, `闭环` -> `完整验证`/`已覆盖`, `链路` -> `流程`/`调用链`,
+  `门控` -> `检查`/`校验`, `治理` -> `修复`/`处理`/`整理`, `验证矩阵` -> `测试集合`,
+  `抓手`/`赋能`/`痛点` -> concrete mechanism or problem, and `零XX` slogans ->
+  `无XX`/`未引入XX`), and keep both languages semantically and numerically
+  identical.
 - Before adopting a new technical term, check that it does not collide with
   established domain vocabulary (e.g., *static/dynamic*, *implicit/explicit*,
   *restart*, *lattice*). In software and scientific-computing contexts,
