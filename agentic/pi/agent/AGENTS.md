@@ -42,6 +42,12 @@
 - Check tool and version availability rather than assuming a reference
   workflow's environment. Report only checks actually performed; distinguish
   structural checks from runtime, visual, or application-specific validation.
+- Verify cited commit hashes, baselines, line anchors, and quantitative claims
+  directly against primary artifacts and raw logs. Keep numerical comparisons
+  like-for-like with explicit baselines and scale preconditions, and
+  distinguish the target `base` branch from intermediate prototypes. Do not
+  claim exact equality from rounded values alone, and never infer that work
+  was not performed merely because its results are unreported.
 
 ### Tools and orchestration
 
@@ -153,40 +159,57 @@ or improving skills, including their instructions, structure, and tests.
 
 ## Documentation preferences
 
-Use the `prose-review` skill, if available, when reviewing, tightening, or
-revising general English or Chinese prose outside specialized formats
-(`paper`, `scientific-writing`, `scientific-presentation`,
-`scientific-poster`, `commit-writing`, and `pr-writing`).
+Route specialized prose tasks to the matching skill when available:
 
-Apply the rules below globally to all prose, reports, outlines, drafts,
-emails, comments, and documentation in both English and Chinese.
+- Use `prose-review` to diagnose, critique, proofread, audit bilingual parity
+  or source-bound ZH-to-EN translations, and (when explicitly requested) revise
+  existing scientific manuscripts or English and Chinese technical prose.
+  Inside active `paper/` repositories, keep `paper`'s stage 04 audit gate
+  authoritative.
+- Use `scientific-writing` to plan, draft, and build standalone scientific or
+  engineering documents from notes, and use `paper` for complete ANE/PNE
+  reactor-physics manuscript lifecycles.
+- Use `scientific-presentation`, `scientific-poster`, `commit-writing`, and
+  `pr-writing` for talks, posters, commit messages, and PR descriptions.
+
+Treat the rules below as context-sensitive defaults for English and Chinese
+prose, reports, outlines, drafts, emails, comments, and documentation. Active
+domain skills (`paper`, `scientific-writing`, `prose-review`, `commit-writing`,
+`pr-writing`, `scientific-poster`, `scientific-presentation`) and justified
+venue or disciplinary conventions override these defaults. Never rewrite code,
+data, verbatim quotes, or already effective prose unnecessarily.
 
 ### Structure, cohesion, and certainty
 
-- Apply General -> Specific -> Takeaway across the whole document, each
-  section, and each subsection: open with the scope or claim, unpack details
-  below, and close with the consequence or takeaway. Within individual
-  paragraphs, always open with the scope or claim before details (General ->
-  Specific), and add a closing takeaway only when it synthesizes a trade-off or
-  consequence rather than repeating the opener.
+- By default, apply General -> Specific -> Takeaway across the whole document,
+  each section, and each subsection: open with the scope or claim, unpack
+  details below, and close with the consequence or takeaway. Within individual
+  paragraphs, open with the scope or claim before details by default, add a
+  closing takeaway only when it synthesizes a trade-off or consequence rather
+  than repeating the opener, and allow brief bridges, enumerations, or
+  deliberate topic shifts when warranted.
 - Separate item lists from prose explanations: list concrete items (such as
   test names, files, or options) one per line, and explain causes or behavior
   changes in plain paragraphs rather than stacking bold-prefixed parenthetical
   bullet walls.
-- Maintain Given–New flow and pair `this`/`these` with concrete nouns rather
-  than bare pronouns across sentences.
-- Use bullet lists (`-`) for 3+ parallel items and numbered lists (`1.`, `2.`)
-  for ordered steps instead of inline semicolon chains. Keep at most one brief
-  `(...)` per sentence, with no semicolons inside parentheses.
-- Cap both heading depth (`#` to `###`) and list nesting at 3 levels (prefer
-  1–2 list levels).
-- Put the core claim or root cause in the main clause and match connectors to
-  the actual relation (`because` for verified cause, `to ...` for intent,
-  `although`/`whereas` for trade-offs).
+- Maintain Given–New flow and pair ambiguous bare `this`/`these` with an
+  accurate noun without forcing awkward shell nouns.
+- Prefer bullet lists (`-`) for 3+ parallel items and numbered lists (`1.`,
+  `2.`) for ordered steps over inline semicolon chains. Keep parentheticals
+  brief, using at most one `(...)` per sentence with no internal semicolons.
+- Keep heading depth (`#` to `###`) and list nesting at 3 levels or fewer
+  (preferring 1–2 list levels) unless a venue template requires otherwise.
+- Foreground the core claim or root cause (allowing `that`-complements and
+  chronological `and` where natural), and match connectors to verified
+  relations such as `because` for verified cause, `to ...` for intent, and
+  `although`/`whereas` for trade-offs.
 - Explain *why* and the failure boundary whenever stating a non-obvious rule,
   invariant, or workaround.
-- Conserve certainty across headings, summaries, and details: never upgrade
-  hedged findings into unqualified claims.
+- Preserve claim strength across headings, summaries, and details: never
+  upgrade hedged findings into unqualified claims, and do not infer
+  unperformed work from unreported information (distinguish *unreported*,
+  *unavailable*, *unmeasured*, *uncomputed*, *unverified*, and *excluded*, or
+  keep the source wording when no narrower label fits).
 
 ### Voice and anti-AI-slop
 
@@ -206,18 +229,27 @@ emails, comments, and documentation in both English and Chinese.
 - Never sacrifice natural technical syntax, drop necessary qualifiers, or write
   clipped aphorisms just to hit a short-sentence target.
 - In Chinese or bilingual documents, write calm, idiomatic technical Chinese
-  rather than word-for-word English translationese, strip decorative
+  rather than word-for-word English translationese, and strip decorative
   intensifiers and corporate/LLM buzzwords (such as `收口` -> `完成`/`修复`/`停止`,
   `兜底` -> `回退`/`保护`, `闭环` -> `完整验证`/`已覆盖`, `链路` -> `流程`/`调用链`,
   `门控` -> `检查`/`校验`, `治理` -> `修复`/`处理`/`整理`, `验证矩阵` -> `测试集合`,
-  `抓手`/`赋能`/`痛点` -> concrete mechanism or problem, and `零XX` slogans ->
-  `无XX`/`未引入XX`), and keep both languages semantically and numerically
-  identical.
+  `抓手`/`赋能`/`痛点` -> concrete mechanism or problem, `零XX` slogans ->
+  `无XX`/`未引入XX`, and vague `端到端`). Keep section-heading language
+  consistent within a document, preserve exact English technical terms, code
+  identifiers, API symbols, and literal log tokens without machine-translating
+  them, and keep compound operators such as `->` unbroken on one line.
+- Keep bilingual text semantically and numerically identical. During
+  translation, separate sentence-level restructuring from substantive claim
+  changes (never weaken or omit claims silently), and frame cross-language
+  differences as syntactic or rhetorical options rather than cultural or
+  cognitive traits.
 - Before adopting a new technical term, check that it does not collide with
-  established domain vocabulary (e.g., *static/dynamic*, *implicit/explicit*,
-  *restart*, *lattice*). In software and scientific-computing contexts,
-  distinguish **tests** (unit tests and regression or integration tests) from
-  **validation** (reserved for physics, numerical, or benchmark validation), and
+  established domain vocabulary (such as *static/dynamic*, *implicit/explicit*,
+  *restart*, *lattice*, or Chinese `收敛` for code-size or dependency
+  reduction). Use standard mathematical notation (write `0` or `0 bytes`
+  rather than informal `O(0)` for zero overhead). In software and
+  scientific-computing contexts, distinguish **tests** (unit, integration, or
+  regression suites) from physics, numerical, or benchmark **validation**, and
   never call golden-output regression tests **snapshot tests** unless they
   genuinely use a snapshot framework. Keep one canonical term and acronym per
   concept.
